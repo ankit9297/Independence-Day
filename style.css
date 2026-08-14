@@ -1,0 +1,107 @@
+:root {
+  --saffron: #FF9933;
+  --white: #FFFFFF;
+  --green: #138808;
+  --term-bg: rgba(13, 17, 23, 0.92);
+  --border-color: #30363d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Fira Code', monospace;
+  background-color: #05070a;
+  color: #e6edf3;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#matrixCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 1;
+}
+
+.terminal-container {
+  position: relative;
+  z-index: 10;
+  width: 90vw;
+  max-width: 900px;
+  height: 80vh;
+  background: var(--term-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 153, 51, 0.15);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(8px);
+}
+
+.terminal-header {
+  background: #161b22;
+  padding: 10px 15px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-buttons { display: flex; gap: 8px; }
+.btn { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.close { background: #ff5f56; }
+.minimize { background: #ffbd2e; }
+.maximize { background: #27c93f; }
+
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.terminal-body {
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.terminal-body::-webkit-scrollbar { width: 6px; }
+.terminal-body::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+
+.ascii-banner pre {
+  color: var(--saffron);
+  font-size: 0.7rem;
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+
+.welcome-msg { margin-bottom: 15px; color: #8b949e; }
+.gold-text { color: #ffd700; }
+.cmd-highlight { color: var(--saffron); font-weight: bold; }
+
+.input-line { display: flex; align-items: center; margin-top: 10px; }
+.prompt { color: var(--green); margin-right: 10px; font-weight: bold; }
+
+#cliInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.output-block { margin-bottom: 12px; }
+.output-cmd { color: var(--saffron); font-weight: bold; }
+.output-text { color: #c9d1d9; }
+.error-text { color: #ff6b6b; }
+.success-text { color: var(--green); }
+.flag-ascii { color: var(--saffron); font-weight: bold; white-space: pre; }

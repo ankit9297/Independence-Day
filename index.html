@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiranga OS v19.47 — Interactive Freedom Terminal</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Background Matrix Canvas -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Terminal Container -->
+  <div class="terminal-container">
+    <div class="terminal-header">
+      <div class="terminal-buttons">
+        <span class="btn close"></span>
+        <span class="btn minimize"></span>
+        <span class="btn maximize"></span>
+      </div>
+      <div class="terminal-title">🇮🇳 root@tiranga-os:~ (1947 - 2026)</div>
+    </div>
+
+    <div class="terminal-body" id="terminalBody">
+      <div class="ascii-banner">
+ <pre>
+  ___ _   _ ____ ___    _    _   _     ___  ____ 
+ |_ _| \ | |  _ \_ _|  / \  | \ | |   / _ \/ ___|
+  | ||  \| | | | | |  / _ \ |  \| |  | | | \___ \
+  | || |\  | |_| | | / ___ \| |\  |  | |_| |___) |
+ |___|_| \_|____/___/_/   \_\_| \_|   \___/|____/ 
+ </pre>
+      </div>
+      <p class="welcome-msg">Welcome to <strong class="gold-text">Tiranga OS</strong>. Type <span class="cmd-highlight">help</span> to view available interactive commands.</p>
+      <div id="output"></div>
+
+      <!-- Command Line Input -->
+      <div class="input-line">
+        <span class="prompt">guest@india:~$</span>
+        <input type="text" id="cliInput" autofocus autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
